@@ -13,8 +13,9 @@ Every push to `main` builds a new APK automatically (GitHub Actions). New builds
 ## How it works
 - Hunger and joy drop over time; poop piles up; leave poop or hunger too long and it gets sick (2 doses of MEDS).
 - It sleeps at night (default 21:30–07:30, change in the app). Turn the light off.
-- Care mistakes (empty hearts, lights left on) decide what it grows into:
-  egg → BLIP → BOBO → HOPPI/GLOOP → KINGO/SUNNO/GRUBB.
+- Every egg hatches into a random species: red panda, penguin or dragon.
+- It grows egg → baby → kid → teen → adult. Care mistakes (empty hearts, lights left on) decide the look:
+  great care earns a crown, bad care leaves it scruffy with flies buzzing round.
 - Neglect it and it dies. Tap the screen for a new egg.
 
 ## Galaxy Z Flip cover screen

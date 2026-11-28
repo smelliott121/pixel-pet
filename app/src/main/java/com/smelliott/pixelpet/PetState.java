@@ -38,7 +38,8 @@ public class PetState {
     public int wakeTime = 7 * 60 + 30;  // 07:30
 
     public int stage = EGG;
-    public int form = 0;                // which teen/adult look
+    public int form = 0;                // teen: 0 good, 1 scruffy; adult: 0 crowned, 1 plain, 2 scruffy
+    public int species = 0;             // 0 red panda, 1 penguin, 2 dragon (random per egg)
     public long laidAt, hatchedAt, lastTick, diedAt;
     public int hunger = MAX_HEARTS, happy = MAX_HEARTS;
     public int weight = 5;
@@ -62,6 +63,7 @@ public class PetState {
         p.laidAt = now;
         p.lastTick = now;
         p.generation = generation;
+        p.species = new Random().nextInt(3);
         return p;
     }
 
@@ -333,22 +335,38 @@ public class PetState {
         return Math.max(0, (end - hatchedAt) / 60000L);
     }
 
+    public String speciesName() {
+        switch (species) {
+            case 1: return "PENGUIN";
+            case 2: return "DRAGON";
+            default: return "RED PANDA";
+        }
+    }
+
     public String stageName() {
         switch (stage) {
             case EGG: return "EGG";
-            case BABY: return "BLIP";
-            case CHILD: return "BOBO";
-            case TEEN: return form == 0 ? "HOPPI" : "GLOOP";
-            case ADULT: return form == 0 ? "KINGO" : (form == 1 ? "SUNNO" : "GRUBB");
+            case BABY: return "BABY " + speciesName();
+            case CHILD: return speciesName() + " KID";
+            case TEEN: return (form == 0 ? "" : "SCRUFFY ") + speciesName();
+            case ADULT: return (form == 0 ? "KING " : (form == 2 ? "SCRUFFY " : "")) + speciesName();
             default: return "R.I.P.";
         }
+    }
+
+    public boolean scruffy() {
+        return (stage == TEEN && form == 1) || (stage == ADULT && form == 2);
+    }
+
+    public boolean crowned() {
+        return stage == ADULT && form == 0;
     }
 
     // ------------------------------------------------------- save / load
 
     public String serialize() {
         StringBuilder b = new StringBuilder();
-        put(b, "v", 1); put(b, "stage", stage); put(b, "form", form);
+        put(b, "v", 1); put(b, "stage", stage); put(b, "form", form); put(b, "species", species);
         put(b, "laid", laidAt); put(b, "hatched", hatchedAt); put(b, "tick", lastTick);
         put(b, "died", diedAt); put(b, "hunger", hunger); put(b, "happy", happy);
         put(b, "weight", weight); put(b, "poops", poops); put(b, "sick", sick ? 1 : 0);
@@ -377,7 +395,7 @@ public class PetState {
                 int eq = part.indexOf('=');
                 if (eq > 0) m.put(part.substring(0, eq), part.substring(eq + 1));
             }
-            p.stage = i(m, "stage"); p.form = i(m, "form");
+            p.stage = i(m, "stage"); p.form = i(m, "form"); p.species = i(m, "species");
             p.laidAt = l(m, "laid"); p.hatchedAt = l(m, "hatched"); p.lastTick = l(m, "tick");
             p.diedAt = l(m, "died"); p.hunger = i(m, "hunger"); p.happy = i(m, "happy");
             p.weight = i(m, "weight"); p.poops = i(m, "poops"); p.sick = i(m, "sick") == 1;

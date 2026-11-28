@@ -155,12 +155,11 @@ final class Pet {
         if (s.stage == PetState.EGG) return "EGG  ·  GEN " + s.generation;
         if (s.stage == PetState.DEAD) return "R.I.P.  ·  GEN " + s.generation;
         long days = s.ageMinutes(now) / 1440L;
-        return (s.needsAttention() ? "! " : "") + s.stageName() + "  ·  AGE " + days + "d  ·  "
-                + s.weight + "g";
+        return (s.needsAttention() ? "! " : "") + s.stageName() + " · " + days + "d · " + s.weight + "g";
     }
 
     static String stats(PetState s) {
-        if (s.stage == PetState.EGG) return "Hatching soon… tap it!";
+        if (s.stage == PetState.EGG) return "What's inside? Hatching soon…";
         if (s.stage == PetState.DEAD) return "It " + s.deathCause + ". Tap screen for a new egg.";
         return "FOOD " + hearts(s.hunger) + "   JOY " + hearts(s.happy);
     }

@@ -71,6 +71,18 @@ final class Screen {
         }
 
         s.draw(pet, x, y, mirror, eyesClosed);
+        int top = topRow(pet);
+        if (p.crowned() && top >= 3) {
+            s.draw(Sprites.CROWN, x + 4, y + top - 3, false, false);
+        } else if (p.crowned()) {
+            s.draw(Sprites.CROWN, 3, 1, false, false);   // no headroom: crown badge in the corner
+        }
+        if (p.scruffy() && !p.sleeping) {
+            // flies buzzing round a neglected pet
+            s.set(x + (f1 ? 1 : 14), y + top - 2);
+            s.set(x + (f1 ? 15 : 0), y + top + 2);
+            s.set(x + (f1 ? -2 : 17), y + top + 6);
+        }
 
         // Poop piles (cleaned ones vanish straight away)
         if (reaction != PetState.R_CLEAN) {
@@ -90,6 +102,13 @@ final class Screen {
             s.draw(Sprites.BANG, 46, 1, false, false);
         }
         return s;
+    }
+
+    static int topRow(String[] sprite) {
+        for (int r = 0; r < sprite.length; r++) {
+            if (sprite[r].indexOf('#') >= 0 || sprite[r].indexOf('o') >= 0) return r;
+        }
+        return 0;
     }
 
     private void zzz(boolean f1) {
