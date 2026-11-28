@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pixel Pet</string>
+    <string name="widget_desc">A retro pixel pet you feed, play with and clean right from the widget</string>
+    <color name="shell">#E8A0BF</color>
+</resources>

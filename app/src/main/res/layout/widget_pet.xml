@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/shell"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="PIXEL PET"
+        android:textColor="#3B2A4A"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <FrameLayout
+        android:id="@+id/lcd_frame"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/lcd_bezel"
+        android:padding="6dp">
+
+        <ViewFlipper
+            android:id="@+id/flipper"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:autoStart="true"
+            android:flipInterval="700">
+
+            <ImageView
+                android:id="@+id/lcd0"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:src="@drawable/widget_preview" />
+
+            <ImageView
+                android:id="@+id/lcd1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:src="@drawable/widget_preview" />
+        </ViewFlipper>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/stats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:fontFamily="monospace"
+        android:gravity="center"
+        android:maxLines="2"
+        android:text="Tap to start"
+        android:textColor="#3B2A4A"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/btn_feed" style="@style/PetButton" android:text="FEED" />
+        <TextView android:id="@+id/btn_play" style="@style/PetButton" android:text="PLAY" />
+        <TextView android:id="@+id/btn_clean" style="@style/PetButton" android:text="CLEAN" />
+        <TextView android:id="@+id/btn_meds" style="@style/PetButton" android:text="MEDS" />
+        <TextView android:id="@+id/btn_light" style="@style/PetButton" android:text="LIGHT" />
+    </LinearLayout>
+</LinearLayout>

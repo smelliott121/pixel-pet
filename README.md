@@ -1,0 +1,22 @@
+# Pixel Pet
+
+A retro, Tamagotchi-style pixel pet that lives in an Android home screen widget.
+Feed, play, clean, give medicine and switch the light off, all from the widget.
+
+## Install
+1. Open the **Releases** page of this repo on your phone and download `PixelPet.apk`.
+2. Open it and allow "install unknown apps" for your browser when asked.
+3. Long-press the home screen → Widgets → Pixel Pet.
+
+Every push to `main` builds a new APK automatically (GitHub Actions). New builds install over the old one and keep your pet.
+
+## How it works
+- Hunger and joy drop over time; poop piles up; leave poop or hunger too long and it gets sick (2 doses of MEDS).
+- It sleeps at night (default 21:30–07:30, change in the app). Turn the light off.
+- Care mistakes (empty hearts, lights left on) decide what it grows into:
+  egg → BLIP → BOBO → HOPPI/GLOOP → KINGO/SUNNO/GRUBB.
+- Neglect it and it dies. Tap the screen for a new egg.
+
+## Galaxy Z Flip cover screen
+Samsung doesn't allow custom widgets on the Flip 7 cover screen by default.
+Use a widget host app such as CoverWidgets to place it there.
