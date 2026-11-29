@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
     private final Handler h = new Handler(Looper.getMainLooper());
     private ImageView lcd;
     private TextView title, stats;
-    private Button lightBtn, bedBtn, wakeBtn, permBtn;
+    private Button lightBtn, bedBtn, wakeBtn, permBtn, speciesBtn;
     private PetState state;
     private int frame, reaction;
     private long reactionUntil, lastSync;
@@ -120,6 +120,18 @@ public class MainActivity extends Activity {
         });
         root.addView(wakeBtn);
 
+        speciesBtn = plainButton("");
+        speciesBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                // cycle Random -> Red panda -> Penguin -> Dragon -> Random
+                int n = Pet.nextSpecies(MainActivity.this) + 1;
+                if (n >= PetState.SPECIES_COUNT) n = -1;
+                Pet.setNextSpecies(MainActivity.this, n);
+                draw();
+            }
+        });
+        root.addView(speciesBtn);
+
         Button reset = plainButton("Start a new egg");
         reset.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -127,9 +139,7 @@ public class MainActivity extends Activity {
                         .setMessage("Start again with a new egg? Your current pet will be gone.")
                         .setPositiveButton("New egg", (d, w) -> {
                             PetState old = Pet.current(MainActivity.this);
-                            PetState egg = PetState.newEgg(System.currentTimeMillis(), old.generation + 1);
-                            egg.bedtime = old.bedtime;
-                            egg.wakeTime = old.wakeTime;
+                            PetState egg = Pet.nextEgg(MainActivity.this, old);
                             Pet.save(MainActivity.this, egg);
                             Pet.tickSoon(MainActivity.this, (PetState.EGG_MINUTES + 1) * 60000L);
                             sync();
@@ -148,6 +158,7 @@ public class MainActivity extends Activity {
                 + "• At bedtime it falls asleep: tap LIGHT to switch the light off.\n"
                 + "• Empty hearts, lights left on and sickness count as care mistakes. Fewer mistakes = a better adult.\n"
                 + "• Neglect it for too long and it dies. Tap the screen for a new egg.\n"
+                + "• Want a particular animal? Set 'Next egg' below, then 'Start a new egg'.\n"
                 + "• Tap the screen any time to give it a pat.");
         root.addView(help);
 
@@ -201,6 +212,9 @@ public class MainActivity extends Activity {
         lightBtn.setText(state.lightsOn ? "LIGHT" : "DARK");
         bedBtn.setText("Bedtime: " + hhmm(state.bedtime) + "  (tap to change)");
         wakeBtn.setText("Wake up: " + hhmm(state.wakeTime) + "  (tap to change)");
+        int ns = Pet.nextSpecies(this);
+        speciesBtn.setText("Next egg: " + (ns < 0 ? "Random (never the same twice)" : PetState.speciesLabel(ns))
+                + "  (tap to change)");
         permBtn.setVisibility(Pet.canNotify(this) ? View.GONE : View.VISIBLE);
     }
 

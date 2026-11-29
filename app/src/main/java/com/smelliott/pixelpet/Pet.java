@@ -66,6 +66,23 @@ final class Pet {
         return s;
     }
 
+    /** -1 = random (never the same as last time), otherwise a fixed species. */
+    static int nextSpecies(Context c) {
+        return prefs(c).getInt("nextSpecies", -1);
+    }
+
+    static void setNextSpecies(Context c, int species) {
+        prefs(c).edit().putInt("nextSpecies", species).apply();
+    }
+
+    static PetState nextEgg(Context c, PetState old) {
+        PetState egg = PetState.newEgg(System.currentTimeMillis(), old.generation + 1,
+                old.species, nextSpecies(c));
+        egg.bedtime = old.bedtime;
+        egg.wakeTime = old.wakeTime;
+        return egg;
+    }
+
     static boolean beepsOn(Context c) {
         return prefs(c).getBoolean("beeps", true);
     }
@@ -87,10 +104,7 @@ final class Pet {
             s.simulate(now, TimeZone.getDefault());
             r = apply(s, action);
             if (r == PetState.R_HATCH) {
-                PetState egg = PetState.newEgg(now, s.generation + 1);
-                egg.bedtime = s.bedtime;
-                egg.wakeTime = s.wakeTime;
-                s = egg;
+                s = nextEgg(app, s);
                 tickSoon(app, (PetState.EGG_MINUTES + 1) * 60000L);
             }
             save(app, s);

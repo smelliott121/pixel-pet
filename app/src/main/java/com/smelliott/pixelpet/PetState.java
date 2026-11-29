@@ -58,13 +58,42 @@ public class PetState {
 
     private final Random rnd = new Random();
 
+    public static final int SPECIES_COUNT = 3;
+
     public static PetState newEgg(long now, int generation) {
+        return newEgg(now, generation, -1, -1);
+    }
+
+    /**
+     * @param previousSpecies species of the last pet (never repeated when picking at random), or -1
+     * @param choice a species the player picked, or -1 for random
+     */
+    public static PetState newEgg(long now, int generation, int previousSpecies, int choice) {
         PetState p = new PetState();
         p.laidAt = now;
         p.lastTick = now;
         p.generation = generation;
-        p.species = new Random().nextInt(3);
+        if (choice >= 0 && choice < SPECIES_COUNT) {
+            p.species = choice;
+        } else {
+            Random r = new Random();
+            if (previousSpecies >= 0 && previousSpecies < SPECIES_COUNT) {
+                // pick one of the other species
+                p.species = (previousSpecies + 1 + r.nextInt(SPECIES_COUNT - 1)) % SPECIES_COUNT;
+            } else {
+                p.species = r.nextInt(SPECIES_COUNT);
+            }
+        }
         return p;
+    }
+
+    public static String speciesLabel(int species) {
+        switch (species) {
+            case 0: return "Red panda";
+            case 1: return "Penguin";
+            case 2: return "Dragon";
+            default: return "Random";
+        }
     }
 
     // ---------------------------------------------------------------- time
