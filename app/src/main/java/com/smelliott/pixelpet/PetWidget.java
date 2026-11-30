@@ -21,7 +21,8 @@ public class PetWidget extends AppWidgetProvider {
 
     @Override
     public void onDisabled(Context ctx) {
-        Pet.cancel(ctx);
+        // Keep the pet ticking while a widget is still placed on the other screen.
+        if (Pet.allWidgetIds(ctx).length == 0) Pet.cancel(ctx);
     }
 
     @Override

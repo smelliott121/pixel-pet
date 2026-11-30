@@ -186,8 +186,8 @@ final class Pet {
 
     static void drawWidgets(Context ctx, PetState s, int reaction) {
         AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
-        int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, PetWidget.class));
-        if (ids == null || ids.length == 0) return;
+        int[] ids = allWidgetIds(ctx);
+        if (ids.length == 0) return;
         long now = System.currentTimeMillis();
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_pet);
         Screen s0 = Screen.compose(s, 0, reaction);
@@ -206,6 +206,19 @@ final class Pet {
         v.setOnClickPendingIntent(R.id.btn_light, broadcast(ctx, ACT_LIGHT, 5));
         v.setOnClickPendingIntent(R.id.lcd_frame, broadcast(ctx, ACT_POKE, 6));
         mgr.updateAppWidget(ids, v);
+    }
+
+    /** Ids of every placed widget: home screen ones and Flip cover screen ones. */
+    static int[] allWidgetIds(Context ctx) {
+        AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
+        int[] home = mgr.getAppWidgetIds(new ComponentName(ctx, PetWidget.class));
+        int[] cover = mgr.getAppWidgetIds(new ComponentName(ctx, CoverPetWidget.class));
+        if (home == null) home = new int[0];
+        if (cover == null) cover = new int[0];
+        int[] all = new int[home.length + cover.length];
+        System.arraycopy(home, 0, all, 0, home.length);
+        System.arraycopy(cover, 0, all, home.length, cover.length);
+        return all;
     }
 
     static PendingIntent broadcast(Context ctx, String action, int code) {

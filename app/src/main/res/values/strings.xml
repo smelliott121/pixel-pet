@@ -2,5 +2,6 @@
 <resources>
     <string name="app_name">Pixel Pet</string>
     <string name="widget_desc">A retro pixel pet you feed, play with and clean right from the widget</string>
+    <string name="cover_widget_name">Pixel Pet (cover screen)</string>
     <color name="shell">#E8A0BF</color>
 </resources>

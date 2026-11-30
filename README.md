@@ -19,5 +19,9 @@ Every push to `main` builds a new APK automatically (GitHub Actions). New builds
 - Neglect it and it dies. Tap the screen for a new egg.
 
 ## Galaxy Z Flip cover screen
-Samsung doesn't allow custom widgets on the Flip 7 cover screen by default.
-Use a widget host app such as CoverWidgets to place it there.
+The app includes a second widget, **Pixel Pet (cover screen)**, flagged for Samsung's cover screen (FlexWindow).
+It shares the same pet as the home screen widget, so feeding it on one updates the other.
+
+1. Install the latest build.
+2. Open the phone, go to Settings → Cover screen → Widgets, and add **Pixel Pet (cover screen)**.
+3. If it isn't listed, use a widget host app such as CoverWidgets to place the normal widget there instead.
